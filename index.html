@@ -154,6 +154,151 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* كومبو بوكس بحث الملاحظات */
+        .notes-combobox {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            min-width: 205px;
+            max-width: 285px;
+        }
+
+        .notes-combobox-input {
+            width: 100%;
+            height: 32px;
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #38bdf8;
+            border-radius: 6px;
+            padding: 4px 10px 4px 48px;
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .notes-combobox-input:focus {
+            border-color: #7dd3fc;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+        }
+
+        .notes-combobox-actions {
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .notes-combobox-clear,
+        .notes-combobox-toggle {
+            background: transparent;
+            border: none;
+            color: #38bdf8;
+            cursor: pointer;
+            font-size: 0.8rem;
+            width: 20px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+        }
+
+        .notes-combobox-clear {
+            color: #94a3b8;
+            display: none;
+        }
+
+        .notes-combobox-clear.visible {
+            display: inline-flex;
+        }
+
+        .notes-combobox-clear:hover,
+        .notes-combobox-toggle:hover {
+            background-color: rgba(56, 189, 248, 0.15);
+            color: #f8fafc;
+        }
+
+        .notes-combobox-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            min-width: 250px;
+            width: 100%;
+            max-height: 240px;
+            overflow-y: auto;
+            background-color: #0f172a;
+            border: 1px solid #38bdf8;
+            border-radius: 8px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75);
+            z-index: 3000;
+        }
+
+        .notes-combobox.open .notes-combobox-menu {
+            display: block;
+        }
+
+        .notes-combobox-header {
+            padding: 5px 10px;
+            font-size: 0.74rem;
+            color: #38bdf8;
+            background-color: #020617;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .notes-combobox-item {
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .notes-combobox-item:last-child {
+            border-bottom: none;
+        }
+
+        .notes-combobox-item:hover,
+        .notes-combobox-item.active {
+            background-color: #1e293b;
+            color: #38bdf8;
+        }
+
+        .notes-combobox-mark {
+            background-color: rgba(56, 189, 248, 0.25);
+            color: #7dd3fc;
+            border-radius: 3px;
+            padding: 0 2px;
+        }
+
+        .notes-combobox-row-badge {
+            background-color: #030712;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+
+        .notes-combobox-empty {
+            padding: 10px;
+            font-size: 0.82rem;
+            color: #94a3b8;
+            text-align: center;
         }
 
         .options-dropdown {
@@ -498,7 +643,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            flex: 3.2; 
+            flex: 3.2;
             min-width: 0;
         }
 
@@ -506,7 +651,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            flex: 2.2; 
+            flex: 2.2;
             min-width: 0;
         }
 
@@ -839,6 +984,10 @@
                 gap: 4px;
                 padding: 6px;
             }
+            .notes-combobox {
+                min-width: 155px;
+                max-width: 195px;
+            }
             .total-value-container {
                 width: 100%;
                 justify-content: center;
@@ -919,6 +1068,34 @@
                             <button class="refresh-btn" id="refreshBtnEl" type="button" title="إعادة تحميل الصفحة" onclick="location.reload()">
                                 🔄
                             </button>
+                        </div>
+
+                        <!-- كومبو بوكس الملاحظات مع فلترة فورية للأسطر -->
+                        <div class="notes-combobox" id="notesComboBox">
+                            <input
+                                type="text"
+                                id="notesComboInput"
+                                class="notes-combobox-input"
+                                aria-label="الملاحظات"
+                                autocomplete="off"
+                            >
+                            <div class="notes-combobox-actions">
+                                <button
+                                    type="button"
+                                    id="notesComboClear"
+                                    class="notes-combobox-clear"
+                                    title="مسح الفلتر وإظهار كل الأسطر"
+                                    aria-label="مسح الفلتر وإظهار كل الأسطر"
+                                >✕</button>
+                                <button
+                                    type="button"
+                                    id="notesComboToggle"
+                                    class="notes-combobox-toggle"
+                                    title="عرض كل الملاحظات"
+                                    aria-label="عرض كل الملاحظات"
+                                >▼</button>
+                            </div>
+                            <div class="notes-combobox-menu" id="notesComboMenu"></div>
                         </div>
                     </div>
 
@@ -1036,13 +1213,251 @@
         const toggleHideBtn = document.getElementById('toggleHideBtn');
         const batchDeleteBtn = document.getElementById('batchDeleteBtn');
 
+        const notesComboBoxEl = document.getElementById('notesComboBox');
+        const notesComboInputEl = document.getElementById('notesComboInput');
+        const notesComboClearEl = document.getElementById('notesComboClear');
+        const notesComboToggleEl = document.getElementById('notesComboToggle');
+        const notesComboMenuEl = document.getElementById('notesComboMenu');
+        let comboActiveIndex = -1;
+        let comboFilteredItems = [];
+        let activeNoteFilterQuery = '';
+
         const optionsDropdownEl = document.getElementById('optionsDropdown');
         const refreshBtnEl = document.getElementById('refreshBtnEl');
         const exportDropdownEl = document.getElementById('exportDropdown');
         const toggleHideBtnEl = document.getElementById('toggleHideBtn');
 
         let isSelectionModeActive = false;
-        
+
+        function normalizeSearchText(text) {
+            return (text || '')
+                .toString()
+                .toLowerCase()
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ة/g, 'ه')
+                .replace(/ى/g, 'ي')
+                .replace(/[\u064B-\u065F]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function escapeHtml(text) {
+            return (text || '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function highlightPartialMatch(text, rawQuery) {
+            const safeText = escapeHtml(text);
+            const trimmedQuery = (rawQuery || '').trim();
+            if (!trimmedQuery) return safeText;
+
+            const normalizedText = normalizeSearchText(text);
+            const normalizedQuery = normalizeSearchText(trimmedQuery);
+            if (!normalizedQuery) return safeText;
+
+            const matchIdx = normalizedText.indexOf(normalizedQuery);
+            if (matchIdx === -1) return safeText;
+
+            const before = escapeHtml(text.slice(0, matchIdx));
+            const matched = escapeHtml(text.slice(matchIdx, matchIdx + normalizedQuery.length));
+            const after = escapeHtml(text.slice(matchIdx + normalizedQuery.length));
+            return `${before}<mark class="notes-combobox-mark">${matched}</mark>${after}`;
+        }
+
+        function collectNotesEntries() {
+            const entries = [];
+            rows.forEach((row, idx) => {
+                const raw = (row.textExpression || '').trim();
+                if (!raw) return;
+                const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                lines.forEach(line => {
+                    entries.push({
+                        text: line,
+                        rowIndex: idx
+                    });
+                });
+            });
+            return entries;
+        }
+
+        function updateComboClearButton() {
+            notesComboClearEl.classList.toggle('visible', Boolean(activeNoteFilterQuery.trim()));
+        }
+
+        function applyRowsFilter(query) {
+            const trimmedQuery = (query || '').trim();
+            const normalizedQuery = normalizeSearchText(trimmedQuery);
+            const rowEls = screenContainer.querySelectorAll('.calc-row');
+            let matchedCount = 0;
+
+            rows.forEach((row, idx) => {
+                const rowEl = rowEls[idx];
+                if (!rowEl) return;
+
+                if (!normalizedQuery) {
+                    rowEl.style.display = '';
+                    matchedCount++;
+                    return;
+                }
+
+                const normalizedNote = normalizeSearchText(row.textExpression);
+                const matches = normalizedNote.includes(normalizedQuery);
+                rowEl.style.display = matches ? '' : 'none';
+                if (matches) matchedCount++;
+            });
+
+            return matchedCount;
+        }
+
+        function renderNotesComboMenu(openMenu = false, showAll = false) {
+            const rawQuery = showAll ? '' : notesComboInputEl.value;
+            const query = normalizeSearchText(rawQuery);
+            const allEntries = collectNotesEntries();
+
+            comboFilteredItems = query
+                ? allEntries.filter(item => normalizeSearchText(item.text).includes(query))
+                : allEntries;
+
+            notesComboMenuEl.innerHTML = '';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'notes-combobox-header';
+            if (showAll && query) {
+                headerDiv.textContent = `كل الملاحظات (${allEntries.length}) — الفلتر الحالي: "${rawQuery.trim()}"`;
+            } else if (query) {
+                headerDiv.textContent = `النتائج المطابقة: ${comboFilteredItems.length} من ${allEntries.length}`;
+            } else {
+                headerDiv.textContent = `جميع الملاحظات (${allEntries.length})`;
+            }
+            notesComboMenuEl.appendChild(headerDiv);
+
+            if (comboFilteredItems.length === 0) {
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'notes-combobox-empty';
+                emptyDiv.textContent = allEntries.length === 0
+                    ? 'لا توجد عناصر'
+                    : 'لا توجد نتائج مطابقة';
+                notesComboMenuEl.appendChild(emptyDiv);
+                comboActiveIndex = -1;
+            } else {
+                comboFilteredItems.forEach((item, i) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = `notes-combobox-item${i === comboActiveIndex ? ' active' : ''}`;
+
+                    const textSpan = document.createElement('span');
+                    textSpan.innerHTML = highlightPartialMatch(item.text, rawQuery);
+
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.className = 'notes-combobox-row-badge';
+                    badgeSpan.textContent = `سطر ${item.rowIndex + 1}`;
+
+                    itemDiv.appendChild(textSpan);
+                    itemDiv.appendChild(badgeSpan);
+
+                    itemDiv.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        selectNoteEntry(item);
+                    });
+
+                    notesComboMenuEl.appendChild(itemDiv);
+                });
+            }
+
+            if (openMenu) {
+                notesComboBoxEl.classList.add('open');
+            }
+        }
+
+        function triggerComboAsTyped(value, openMenu = false) {
+            notesComboInputEl.value = value;
+            activeNoteFilterQuery = value;
+            updateComboClearButton();
+            const query = normalizeSearchText(activeNoteFilterQuery);
+            const allEntries = collectNotesEntries();
+            const matchesCount = query
+                ? allEntries.filter(item => normalizeSearchText(item.text).includes(query)).length
+                : allEntries.length;
+            comboActiveIndex = matchesCount > 0 ? 0 : -1;
+            renderNotesComboMenu(openMenu, false);
+            applyRowsFilter(activeNoteFilterQuery);
+        }
+
+        function syncDynamicNotesFilter(openMenu = true) {
+            triggerComboAsTyped(notesComboInputEl.value, openMenu);
+        }
+
+        function selectNoteEntry(item) {
+            activeRowIndex = item.rowIndex;
+            activeFieldIndex = 'text';
+            closeAllPads();
+            renderCalculator('text');
+
+            triggerComboAsTyped(item.text, false);
+            scrollToActiveRow();
+        }
+
+        notesComboInputEl.addEventListener('focus', () => {
+            syncDynamicNotesFilter(true);
+        });
+
+        notesComboInputEl.addEventListener('input', () => {
+            syncDynamicNotesFilter(true);
+        });
+
+        notesComboInputEl.addEventListener('keydown', (e) => {
+            e.stopPropagation();
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (!notesComboBoxEl.classList.contains('open')) {
+                    renderNotesComboMenu(true, false);
+                }
+                if (comboFilteredItems.length > 0) {
+                    comboActiveIndex = (comboActiveIndex + 1) % comboFilteredItems.length;
+                    renderNotesComboMenu(true, false);
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (comboFilteredItems.length > 0) {
+                    comboActiveIndex = (comboActiveIndex - 1 + comboFilteredItems.length) % comboFilteredItems.length;
+                    renderNotesComboMenu(true, false);
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (comboFilteredItems.length > 0) {
+                    const target = comboFilteredItems[Math.max(0, comboActiveIndex)];
+                    selectNoteEntry(target);
+                } else {
+                    triggerComboAsTyped(notesComboInputEl.value, false);
+                }
+            } else if (e.key === 'Escape') {
+                notesComboBoxEl.classList.remove('open');
+            }
+        });
+
+        notesComboClearEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerComboAsTyped('', true);
+            notesComboInputEl.focus();
+            renderNotesComboMenu(true, true);
+        });
+
+        notesComboToggleEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = notesComboBoxEl.classList.contains('open');
+            if (isOpen) {
+                notesComboBoxEl.classList.remove('open');
+            } else {
+                comboActiveIndex = -1;
+                notesComboInputEl.focus();
+                renderNotesComboMenu(true, true);
+            }
+        });
+
         function detectMobileEnvironment() {
             const ua = navigator.userAgent;
             const width = window.innerWidth;
@@ -1381,6 +1796,7 @@
             const dropdown = document.getElementById('optionsDropdownContent');
             const exportDropdown = document.querySelector('#exportDropdown .dropdown-content');
             if (exportDropdown) exportDropdown.parentElement.classList.remove('active');
+            notesComboBoxEl.classList.remove('open');
             dropdown.classList.toggle('active');
         }
 
@@ -1389,6 +1805,7 @@
             const dropdown = document.getElementById('exportDropdown');
             const optionsDropdown = document.getElementById('optionsDropdownContent');
             if (optionsDropdown) optionsDropdown.classList.remove('active');
+            notesComboBoxEl.classList.remove('open');
             dropdown.classList.toggle('active');
         }
 
@@ -1401,6 +1818,9 @@
             }
             if (exportDropdown && !exportDropdown.contains(e.target)) {
                 exportDropdown.classList.remove('active');
+            }
+            if (notesComboBoxEl && !notesComboBoxEl.contains(e.target)) {
+                notesComboBoxEl.classList.remove('open');
             }
         });
 
@@ -1808,7 +2228,6 @@
                 const inputsGroup = document.createElement('div');
                 inputsGroup.className = 'inputs-group';
 
-                // --- 1. الملاحظات (يمين) مع الـ Checkbox الخاص بإخفائها ---
                 const textWrapper = document.createElement('div');
                 textWrapper.className = 'text-input-wrapper';
 
@@ -1838,6 +2257,8 @@
                     e.target.style.height = 'auto';
                     e.target.style.height = (e.target.scrollHeight) + 'px';
                     updateMobilePreviewText();
+                    renderNotesComboMenu(notesComboBoxEl.classList.contains('open'), false);
+                    if (activeNoteFilterQuery) applyRowsFilter(activeNoteFilterQuery);
                 });
 
                 textInput.addEventListener('focus', () => {
@@ -1850,7 +2271,6 @@
                 setupCellGestures(textInput, index, 'text');
                 textWrapper.appendChild(textInput);
 
-                // --- النتيجة والعملة (الوسط) ---
                 const outputContainer = document.createElement('div');
                 outputContainer.className = 'calc-output-container';
 
@@ -1877,7 +2297,6 @@
                 outputContainer.appendChild(outputDiv);
                 outputContainer.appendChild(currencySpan);
 
-                // --- الحقل الرقمي والأدوات (يسار) مع الـ Checkbox الخاص بإخفاء الحقل الرقمي وتحديد الصف للحذف ---
                 const calcWrapper = document.createElement('div');
                 calcWrapper.className = 'calc-input-wrapper';
 
@@ -1946,7 +2365,6 @@
                     startVoiceRecognition(index, rowMicBtn);
                 });
 
-                // الـ Checkbox الذي بجانب المايك لتحديد الصف للحذف المجمع
                 if (isSelectionModeActive) {
                     const rowSelectCheckbox = document.createElement('input');
                     rowSelectCheckbox.type = 'checkbox';
@@ -2004,7 +2422,7 @@
             if (!isMobileAny) {
                 setTimeout(() => {
                     const targetEl = screenContainer.querySelector(`.calc-row.active .${activeFieldIndex === 'text' ? 'text-input' : 'calc-input'}`);
-                    if (targetEl && document.activeElement !== targetEl) {
+                    if (targetEl && document.activeElement !== targetEl && document.activeElement !== notesComboInputEl) {
                         targetEl.focus();
                     }
                 }, 10);
@@ -2028,9 +2446,14 @@
             
             updateGlobalHides();
             updateMobilePreviewText();
+            updateComboClearButton();
+            renderNotesComboMenu(notesComboBoxEl.classList.contains('open'), false);
+            applyRowsFilter(activeNoteFilterQuery);
         }
 
         window.addEventListener('keydown', (event) => {
+            if (document.activeElement === notesComboInputEl) return;
+
             const key = event.key;
             const activeInput = document.activeElement;
             const isAnInputFocused = activeInput && (activeInput.classList.contains('calc-input') || activeInput.classList.contains('text-input'));
